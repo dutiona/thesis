@@ -17,10 +17,10 @@ jobs:
       image: mroynard/latex-maker@sha256:3b07798c3b56cfdb23709eca53c52deae8c4ade884a1e0c4644e3510c3ccf74f  # :texlive-2022 (Ubuntu 22.04, TeX Live 2022/dev), the image the thesis was built with; by digest, as a tag can move
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Build latex
         run: make
-      - uses: actions/upload-artifact@master
+      - uses: actions/upload-artifact@v7
         with:
           name: thesis-artifacts
           path: |
@@ -40,13 +40,13 @@ jobs:
       url: ${{steps.deployment.outputs.page_url}}
 
     steps:
-      - uses: actions/download-artifact@master
+      - uses: actions/download-artifact@v8
         with:
           name: thesis-artifacts
           path: .
-      - uses: actions/configure-pages@v1
-      - uses: actions/upload-pages-artifact@v1
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - id: deployment
-        uses: actions/deploy-pages@main
+        uses: actions/deploy-pages@v5
