@@ -16,7 +16,7 @@ jobs:
   build-latex:
     runs-on: ubuntu-latest
     container:
-      image: mroynard/latex-maker:texlive-2022  # TeX Live 2022: the thesis was never built with TeX Live 2025; upgrade then unpin
+      image: mroynard/latex-maker@sha256:3b07798c3b56cfdb23709eca53c52deae8c4ade884a1e0c4644e3510c3ccf74f  # :texlive-2022 (Ubuntu 22.04, TeX Live 2022/dev), the image the thesis was built with; by digest, as a tag can move
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
