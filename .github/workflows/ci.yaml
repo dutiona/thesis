@@ -10,6 +10,9 @@ on:
     branches:
       - master
 
+  # Re-deploys master without a commit, e.g. after a Pages deployment stuck in its queue.
+  workflow_dispatch:
+
 # Actions follow their current major: GitHub's own actions, pinned to a commit only for a stated reason.
 jobs:
   build-latex:
@@ -29,8 +32,12 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    # Only master publishes; on a pull request the environment rule rejected the job and failed the run.
-    if: github.event_name == 'push'
+    # Publishes master alone (a push, or a manual run on master); the github-pages environment enforces it too.
+    if: github.ref == 'refs/heads/master'
+    # One Pages deployment at a time: a manual re-deploy queues behind an in-flight one instead of racing it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     needs: build-latex
     permissions:
