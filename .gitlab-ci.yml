@@ -4,7 +4,7 @@ stages:
 
 build-latex:
   stage: build
-  image: mroynard/latex-maker:latest
+  image: mroynard/latex-maker:texlive-2022  # TeX Live 2022: the thesis was never built with TeX Live 2025; upgrade then unpin
   script:
     - make -j1
   artifacts:
