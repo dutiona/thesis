@@ -32,8 +32,12 @@ jobs:
           if-no-files-found: error
 
   deploy:
-    # Only master publishes (the github-pages environment admits master alone); a pull request never deploys.
-    if: github.event_name != 'pull_request'
+    # Publishes master alone (a push, or a manual run on master); the github-pages environment enforces it too.
+    if: github.ref == 'refs/heads/master'
+    # One Pages deployment at a time: a manual re-deploy queues behind an in-flight one instead of racing it.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     needs: build-latex
     permissions:
