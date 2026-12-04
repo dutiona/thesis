@@ -30,7 +30,7 @@ be used to find who appear on the photo.
 We now understand that in order to build applications that interact with photos or videos nowadays, we need to be able
 to do accurate, fast and scalable image processing on a multitude of devices (smartphone, tablet, \ldots). In order to
 achieve this goal, image processing practitioners needs to have two kinds of tools at their disposal. The first is the
-prototyping environment, a toolbox which allow the practitioner to develop, test and improve its application logic. The
+prototyping environment, a toolbox which allows the practitioner to develop, test and improve its application logic. The
 second one is the production environment which deploys the viable version of the application that was developed by the
 practitioner. Both environment may not have the same needs. On one hand, the prototyping environment usually requires to
 have a fast feedback loop for testing, an availability of state-of-the-art algorithms and existing software. This way
@@ -108,7 +108,7 @@ impacts of views on performance.
 grant access to the generic facilities of a compiled language (such as C++) to a dynamic language (such as Python) to
 ease the gap crossing between the prototyping phase and the production phase. Indeed, it is really not obvious to be
 able to conciliate generic code from C++ whose genericity is resolved at compilation-time (we call this the ``static
-world''), and dynamic code from Python which rely on pre-compiled package binaries (we call this the ``dynamic world''),
+world''), and dynamic code from Python which relies on pre-compiled package binaries (we call this the ``dynamic world''),
 to achieve an efficient communication between the dynamic code and the library. We also cannot ask of the user to
 provide and use a compiler each time he wants to use our library from Python. We discuss what are the existing solutions
 that can be considered as well as their pros. and cons. Finally, we discuss how we designed a hybrid solution to make
@@ -159,10 +159,10 @@ programming language support basic data types (also called primitive types) such
 numbers, boolean and characters (ASCII, Unicode, etc.). This data attribute defines the operations that can be performed
 on the data, the meaning of the data and the size of the data in memory (the data can then be stored on the heap, stack,
 etc.). A data type provides a set of values from which an expression (i.e. variable, function, etc.) may take those
-values. Among programming language, we can distinguish those who are dynamically types and those that are statically
+values. Among programming languages, we can distinguish those that are dynamically typed and those that are statically
 typed. Statically typed languages are those whose variables are declared holding a specific type. This variable cannot
 hold data from another type in the scope it is declared. Statically typed programming languages are Ada, C, C++, Java,
-Rust, Go, Scala. Dynamically types languages are those whose variables can be reassigned with a value of different type
+Rust, Go, Scala. Dynamically typed languages are those whose variables can be reassigned with a value of different type
 from the one it was initially declared to hold. The variable type is then dynamically changed to fit the new value it is
 holding. Dynamically typed programming languages are PHP, Python, JavaScript, Perl.
 
@@ -492,8 +492,8 @@ selected at one point in the processing pipeline. Indeed, the entirety of the pi
 region of interest, even if this selection happens only at the very end of the processing pipeline.
 
 Finally, \emph{views improve the productivity}. All point-wise image processing algorithms can (and should) be rewritten
-intuitively by using a one-liner view. The \emph{transform} views is the key enabling that point. This implies that
-there exist a new abstraction level available to the practitioner when prototyping their algorithm. The time spent
+intuitively by using a one-liner view. The \emph{transform} views are the key enabler of that point. This implies that
+there exists a new abstraction level available to the practitioner when prototyping their algorithm. The time spent
 implementing features is reduced, thus the feedback-loop time is reduced too. This naturally brings productivity gain to
 the practitioner.
 
@@ -592,9 +592,9 @@ corresponding source code is compiled in the background and then cached. It is a
 when the final execution environment (OS, installed software) is not well-known in advance. Nowadays, the issue may be
 lesser, however, it still requires to maintain both the library and the container solution to use it (Docker).
 
-The second solution is to use Cython~\parencite{behnel.2010.cython}. It is a transpiling infrastructure which transform
+The second solution is to use Cython~\parencite{behnel.2010.cython}. It is a transpiling infrastructure which transforms
 a Python source code directly into C-language source code so that it can be compiled by a standard C compiler just by
-linking against the Python/C API. This remove the burden of writing the careful code-generation routine, system-calls to
+linking against the Python/C API. This removes the burden of writing the careful code-generation routine, system-calls to
 the C++ compiler and removes the need to resolve all the dependencies. This infrastructure takes care of everything for
 the user. Cython even support C++ template code~\parencite{behnel.2022.cython-template} which is mandatory for our
 use-case.
@@ -649,20 +649,20 @@ performance impact. For this reason, we expand the concept of \emph{views} from 
 design what the notion of \emph{image view}. We also make the design choice to have cheap-to-copy image (shared data
 buffer) by default in order to merge concrete image and views from the user point of view. The lazy-evaluation, that
 systematically happens when using views allows performance gain when clipping larges images. In the case where the whole
-image is processed, we were able to still retain very satisfactory performance that remain stable. Also, we show through
+image is processed, we were able to still retain very satisfactory performance that remains stable. Also, we show through
 concrete use-case, such as pixel-wise algorithm and border management how the usage of views simplify greatly how to
 write more complex image processing algorithms that are efficient by default. We finally show the limitations of this
-approach, with a particular focus on the speed of traversing an image, which a mandatory use-case we must get right.
+approach, with a particular focus on the speed of traversing an image, which is a mandatory use-case we must get right.
 
 Finally, this thesis focused its attention on how it is possible to distribute this software to the image processing
 community which is mainly working with Python. The last work concentrates its efforts on finding the best way to design
 a static (compile-time, templated C++) --- dynamic (runtime, Python notebook) bridge to bring those notions (concepts
 and views) to the practitioner, efficiently. This last work explores this dilemma and offers to address it with one
-hybrid solution whose design is explained in-depth. This hybrid solution rely on a type-erased type which offers
+hybrid solution whose design is explained in-depth. This hybrid solution relies on a type-erased type which offers
 compatibility with a \emph{NumPy.ndarray}~\parencite{harris.2020.numpy}. It is then able to cast itself inside an \(n
 \times n\) dispatcher (dimension and underlying type) into an optimized concrete templated C++ type. This solution also
-explain how to write very simply the glue code enabling already-existing algorithms (in C++) to be exposed in Python
-thanks to a dispatch mechanic heavily inspired from the C++ standard (\texttt{std::visit}, \texttt{std::variant}). The
+explains how to write very simply the glue code enabling already-existing algorithms (in C++) to be exposed in Python
+thanks to a dispatch mechanism heavily inspired from the C++ standard (\texttt{std::visit}, \texttt{std::variant}). The
 aim of this solution was to regroup at a single place in the code all the supported types into the dispatchers for
 maintenance purpose as well as demanding minimal work from algorithm implementer to expose their algorithms, all this
 while keeping the native performance. Indeed, no superfluous copy is performed thanks to \emph{pybind11}'s

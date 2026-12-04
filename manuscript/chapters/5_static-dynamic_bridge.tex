@@ -803,7 +803,7 @@ mln::image2d<float> stretch_virtual_dispatch_type_erased_value(const mln::image2
 This version is verbose because we do not yet support \texttt{mln::image2d<type\_erased\_value>} as a proper image type.
 Thus, we need to first convert the value of type \texttt{T} into the value-set aware type-erased value type. This work
 is done from lines 7 to 11. Then on lines 12 to 21 we perform the actual algorithmic work on the values. This is where
-the dispatch mechanic, whose pipeline is shown in detail
+the dispatch mechanism, whose pipeline is shown in detail
 in~\cref{fig:static_dyn.virtual_dispatch_type_erased_value_stretch}, will happen. Finally, on lines 23 and 24, we unwrap
 the previously wrapped type-erased value into a float to return for the algorithm.
 
