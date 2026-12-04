@@ -662,7 +662,7 @@ hybrid solution whose design is explained in-depth. This hybrid solution rely on
 compatibility with a \emph{NumPy.ndarray}~\parencite{harris.2020.numpy}. It is then able to cast itself inside an \(n
 \times n\) dispatcher (dimension and underlying type) into an optimized concrete templated C++ type. This solution also
 explain how to write very simply the glue code enabling already-existing algorithms (in C++) to be exposed in Python
-thanks to a dispatch mechanic heavily inspired from the C++ standard (\texttt{std::visit}, \texttt{std::variant}). The
+thanks to a dispatch mechanism heavily inspired from the C++ standard (\texttt{std::visit}, \texttt{std::variant}). The
 aim of this solution was to regroup at a single place in the code all the supported types into the dispatchers for
 maintenance purpose as well as demanding minimal work from algorithm implementer to expose their algorithms, all this
 while keeping the native performance. Indeed, no superfluous copy is performed thanks to \emph{pybind11}'s

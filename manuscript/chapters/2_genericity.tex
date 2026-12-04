@@ -1278,10 +1278,10 @@ leverage this language construct:
     return img;
   }
 \end{minted}
-A best-match mechanic~\parencite{dosreis.2006.specifying.proc} operates under the hood to select the function overload
+A best-match mechanism~\parencite{dosreis.2006.specifying.proc} operates under the hood to select the function overload
 whose concept is the most specialized when possible. The best-match is very interesting to us as it removes completely
 the need to have mutually exclusive conditions which were required with the SFINAE technique and could result in
-explosive complexity with the growing number of \emph{and}/\emph{or} clauses in constraints. The best-match mechanic
+explosive complexity with the growing number of \emph{and}/\emph{or} clauses in constraints. The best-match mechanism
 works on top of another widely used machinery in C++: the function overload set. For a specific function call, all the
 function overloads will be considered in the overload set. Then, to select the correct one, they will be sorted
 according to the best-match procedure. Finally, if there is still two overloads that have the same priority, the
