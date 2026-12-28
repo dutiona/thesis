@@ -30,6 +30,7 @@ jobs:
           path: |
             roynard.thesis.2022/*.pdf
           if-no-files-found: error
+          retention-days: 7
 
   deploy:
     # Publishes master alone (a push, or a manual run on master); the github-pages environment enforces it too.
